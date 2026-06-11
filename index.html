@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="株式会社Trillionは、建築施工管理と建設業務支援・DX促進により、現場の安全・品質・生産性を支える企業です。">
+  <title>株式会社Trillion | 建築施工管理・業務支援</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN: Cloudflare Pagesでそのまま公開可能 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              ink: '#07111F',
+              navy: '#0F172A',
+              slate: '#1E293B',
+              mist: '#F8FAFC',
+              line: '#E2E8F0',
+              gold: '#C9852D',
+              amber: '#F2B84B',
+              cream: '#FFF8EA'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans JP', 'sans-serif']
+          },
+          boxShadow: {
+            soft: '0 24px 80px rgba(15, 23, 42, 0.12)',
+            glow: '0 0 60px rgba(201, 133, 45, 0.22)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --header-height: 78px;
+    }
+
+    body {
+      font-feature-settings: "palt" 1;
+      letter-spacing: 0.02em;
+    }
+
+    .noise-layer {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.11) 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+
+    .section-label::before,
+    .section-label::after {
+      content: "";
+      display: inline-block;
+      width: 34px;
+      height: 1px;
+      background: currentColor;
+      opacity: 0.65;
+      vertical-align: middle;
+    }
+
+    .section-label::before {
+      margin-right: 12px;
+    }
+
+    .section-label::after {
+      margin-left: 12px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .text-balance {
+      text-wrap: balance;
+    }
+
+    .text-pretty {
+      text-wrap: pretty;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body class="overflow-x-hidden bg-brand-mist font-sans text-slate-700 antialiased">
+  <!-- Header -->
+  <header id="site-header" class="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-brand-ink/82 backdrop-blur-xl transition-all duration-300">
+    <div class="mx-auto flex h-[78px] max-w-7xl items-center justify-between px-5 sm:px-6 lg:px-8">
+      <a href="#top" class="group flex items-center gap-3" aria-label="株式会社Trillion トップへ戻る">
+        <span class="relative grid h-11 w-11 place-items-center overflow-hidden rounded-2xl bg-gradient-to-br from-brand-amber via-brand-gold to-[#9A5B18] shadow-glow">
+          <span class="absolute inset-0 bg-white/20 opacity-0 transition-opacity duration-300 group-hover:opacity-100"></span>
+          <span class="relative text-xl font-black tracking-wider text-white">T</span>
+        </span>
+        <span class="flex flex-col leading-none">
+          <span class="text-lg font-black tracking-[0.22em] text-white">Trillion</span>
+          <span class="mt-1 text-[10px] font-semibold tracking-[0.28em] text-slate-400">CO., LTD.</span>
+        </span>
+      </a>
+
+      <nav class="hidden items-center gap-8 md:flex" aria-label="メインナビゲーション">
+        <a href="#concept" class="text-xs font-bold tracking-[0.22em] text-slate-300 transition hover:text-brand-amber">CONCEPT</a>
+        <a href="#services" class="text-xs font-bold tracking-[0.22em] text-slate-300 transition hover:text-brand-amber">SERVICES</a>
+        <a href="#strengths" class="text-xs font-bold tracking-[0.22em] text-slate-300 transition hover:text-brand-amber">STRENGTHS</a>
+        <a href="#company" class="text-xs font-bold tracking-[0.22em] text-slate-300 transition hover:text-brand-amber">COMPANY</a>
+      </nav>
+
+      <button id="mobile-menu-button" type="button" class="grid h-11 w-11 place-items-center rounded-full border border-white/10 text-white transition hover:border-brand-amber/60 hover:text-brand-amber md:hidden" aria-label="メニューを開閉する" aria-expanded="false">
+        <i data-lucide="menu" class="h-5 w-5"></i>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="hidden border-t border-white/10 bg-brand-ink/96 px-5 py-5 md:hidden">
+      <nav class="mx-auto flex max-w-7xl flex-col gap-1" aria-label="モバイルナビゲーション">
+        <a href="#concept" class="mobile-link rounded-xl px-4 py-3 text-sm font-bold tracking-[0.18em] text-slate-300 transition hover:bg-white/5 hover:text-brand-amber">CONCEPT</a>
+        <a href="#services" class="mobile-link rounded-xl px-4 py-3 text-sm font-bold tracking-[0.18em] text-slate-300 transition hover:bg-white/5 hover:text-brand-amber">SERVICES</a>
+        <a href="#strengths" class="mobile-link rounded-xl px-4 py-3 text-sm font-bold tracking-[0.18em] text-slate-300 transition hover:bg-white/5 hover:text-brand-amber">STRENGTHS</a>
+        <a href="#company" class="mobile-link rounded-xl px-4 py-3 text-sm font-bold tracking-[0.18em] text-slate-300 transition hover:bg-white/5 hover:text-brand-amber">COMPANY</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="relative flex min-h-screen items-center overflow-hidden bg-brand-ink pt-[78px] text-white">
+      <div class="absolute inset-0">
+        <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=2070&auto=format&fit=crop" alt="建築現場のクレーンと鉄骨" class="h-full w-full object-cover opacity-38" onerror="this.src='https://placehold.co/1920x1080/07111F/FFFFFF?text=Construction+Management'">
+        <div class="absolute inset-0 bg-gradient-to-br from-brand-ink via-brand-ink/84 to-brand-navy/50"></div>
+        <div class="absolute inset-0 noise-layer opacity-40"></div>
+        <div class="absolute -right-32 top-24 h-96 w-96 rounded-full bg-brand-gold/20 blur-[120px]"></div>
+        <div class="absolute -bottom-40 left-10 h-96 w-96 rounded-full bg-blue-500/10 blur-[120px]"></div>
+      </div>
+
+      <div class="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 gap-12 px-5 py-20 sm:px-6 lg:grid-cols-12 lg:px-8">
+        <div class="lg:col-span-8">
+          <div class="mb-7 inline-flex items-center gap-3 rounded-full border border-brand-amber/30 bg-brand-amber/10 px-4 py-2 text-[11px] font-bold tracking-[0.22em] text-brand-amber shadow-glow">
+            <span class="h-2 w-2 rounded-full bg-brand-amber"></span>
+            CONSTRUCTION MANAGEMENT & SUPPORT
+          </div>
+
+          <h1 class="max-w-5xl text-balance text-4xl font-black leading-[1.18] tracking-[0.05em] text-white sm:text-5xl lg:text-7xl">
+            建設の未来を、<span class="block bg-gradient-to-r from-brand-amber via-white to-brand-amber bg-clip-text text-transparent">確かな管理と支援で築く。</span>
+          </h1>
+
+          <p class="mt-7 max-w-2xl text-pretty text-base leading-8 text-slate-300 sm:text-lg">
+            株式会社Trillionは、建築工事における施工管理と、現場の生産性を最大化する業務支援により、建設会社様・職人様が誇りを持てる環境づくりに貢献します。
+          </p>
+
+          <div class="mt-10 flex flex-col gap-4 sm:flex-row">
+            <a href="#concept" class="inline-flex items-center justify-center gap-3 rounded-full bg-gradient-to-r from-brand-gold to-brand-amber px-8 py-4 text-sm font-black tracking-[0.16em] text-white shadow-glow transition duration-300 hover:-translate-y-0.5 hover:shadow-soft">
+              私たちについて
+              <i data-lucide="arrow-down" class="h-4 w-4"></i>
+            </a>
+            <a href="#services" class="inline-flex items-center justify-center gap-3 rounded-full border border-white/15 bg-white/8 px-8 py-4 text-sm font-bold tracking-[0.16em] text-white backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:border-brand-amber/50 hover:bg-white/12">
+              事業内容を見る
+              <i data-lucide="arrow-right" class="h-4 w-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <aside class="hidden self-end lg:col-span-4 lg:block">
+          <div class="rounded-[2rem] border border-white/10 bg-white/8 p-7 shadow-soft backdrop-blur-xl">
+            <p class="text-xs font-bold tracking-[0.26em] text-brand-amber">OUR FOCUS</p>
+            <div class="mt-6 space-y-5">
+              <div class="rounded-2xl border border-white/10 bg-white/[0.04] p-5">
+                <p class="text-sm font-bold text-white">信頼と品質を繋ぐ架け橋</p>
+                <p class="mt-2 text-xs leading-6 text-slate-400">現場・協力会社・施主をつなぎ、プロジェクト全体を滑らかに進行します。</p>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-white/[0.04] p-5">
+                <p class="text-sm font-bold text-white">DX推進による業務効率化</p>
+                <p class="mt-2 text-xs leading-6 text-slate-400">書類・写真・情報共有を整理し、施工管理が本来の業務に集中できる体制を整えます。</p>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-white/[0.04] p-5">
+                <p class="text-sm font-bold text-white">一都三県の建築現場へ対応</p>
+                <p class="mt-2 text-xs leading-6 text-slate-400">多様な建築プロジェクトに寄り添い、現場ごとの課題に柔軟に向き合います。</p>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="absolute bottom-8 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center sm:flex">
+        <span class="mb-3 text-[10px] font-bold tracking-[0.28em] text-slate-400">SCROLL</span>
+        <span class="h-10 w-[1px] overflow-hidden bg-white/20">
+          <span class="block h-4 w-full animate-pulse bg-brand-amber"></span>
+        </span>
+      </div>
+    </section>
+
+    <!-- Concept -->
+    <section id="concept" class="reveal relative overflow-hidden bg-white py-24 sm:py-28">
+      <div class="absolute left-0 top-0 h-72 w-72 rounded-full bg-brand-amber/10 blur-[100px]"></div>
+      <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-14 px-5 sm:px-6 lg:grid-cols-12 lg:px-8">
+        <div class="relative lg:col-span-6">
+          <div class="grid grid-cols-12 gap-4 sm:gap-5">
+            <div class="col-span-7 overflow-hidden rounded-[2rem] shadow-soft">
+              <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=1400&auto=format&fit=crop" alt="建築施工管理の現場" class="h-72 w-full object-cover sm:h-96" onerror="this.src='https://placehold.co/800x900/0F172A/FFFFFF?text=Management'">
+            </div>
+            <div class="col-span-5 mt-16 overflow-hidden rounded-[2rem] shadow-soft">
+              <img src="han-wen-1ZHvbXBNwaI-unsplash.jpg" alt="図面とデジタルツール" class="h-56 w-full object-cover sm:h-72" onerror="this.src='https://placehold.co/600x700/1E293B/FFFFFF?text=DX+Support'">
+            </div>
+          </div>
+          <div class="relative -mt-10 ml-auto w-[92%] rounded-[1.75rem] border border-white/20 bg-brand-ink p-6 text-white shadow-soft sm:w-[78%]">
+            <div class="flex items-start gap-4">
+              <span class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brand-amber/15 text-brand-amber">
+                <i data-lucide="shield-check" class="h-6 w-6"></i>
+              </span>
+              <div>
+                <p class="text-lg font-black tracking-wide">一兆の価値をもたらす、現場の調律。</p>
+                <p class="mt-2 text-sm leading-7 text-slate-400">Trillionは、施工管理と業務支援の両面から、現場の課題を前進へ変えるパートナーです。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <p class="section-label text-xs font-black tracking-[0.24em] text-brand-gold">CONCEPT</p>
+          <h2 class="mt-5 text-balance text-3xl font-black leading-[1.45] tracking-[0.05em] text-brand-navy sm:text-4xl lg:text-5xl">
+            無限の可能性を、<br class="hidden sm:block">一現場、一現場に。
+          </h2>
+          <div class="mt-8 space-y-5 text-pretty text-base leading-8 text-slate-600">
+            <p>社名である「Trillion（一兆）」には、私たちが提供する価値、そしてお客様とともに築く未来への大きな可能性が込められています。</p>
+            <p>建設のプロセスにおいて、一つとして同じ現場はありません。だからこそ、現場をリードする「施工管理」と、裏から全体を支える「業務支援」の双方が機能することが、高品質・安全・高効率な建築工事を実現します。</p>
+          </div>
+
+          <div class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div class="rounded-3xl border border-slate-200 bg-slate-50 p-6">
+              <p class="text-4xl font-black text-brand-navy">100<span class="ml-1 text-base text-brand-gold">%</span></p>
+              <p class="mt-2 text-sm font-bold text-slate-500">安全第一の徹底管理</p>
+            </div>
+            <div class="rounded-3xl border border-slate-200 bg-slate-50 p-6">
+              <p class="text-4xl font-black text-brand-navy">24<span class="ml-1 text-base text-brand-gold">/7</span></p>
+              <p class="mt-2 text-sm font-bold text-slate-500">最適化された支援体制</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="reveal bg-slate-100 py-24 sm:py-28">
+      <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-3xl text-center">
+          <p class="section-label text-xs font-black tracking-[0.24em] text-brand-gold">OUR SERVICES</p>
+          <h2 class="mt-5 text-balance text-3xl font-black leading-tight tracking-[0.05em] text-brand-navy sm:text-4xl">建築工事をリードする、2つの柱</h2>
+          <p class="mt-5 text-pretty text-base leading-8 text-slate-600">株式会社Trillionは、現場の円滑な進行を司るプロフェッショナルサービスを提供しています。</p>
+        </div>
+
+        <div class="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-2">
+          <article class="group overflow-hidden rounded-[2rem] bg-white shadow-soft transition duration-300 hover:-translate-y-1">
+            <div class="relative h-72 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=1600&auto=format&fit=crop" alt="施工管理業務" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" onerror="this.src='https://placehold.co/1000x700/0F172A/FFFFFF?text=Construction+Management'">
+              <div class="absolute inset-0 bg-gradient-to-t from-brand-ink/90 via-brand-ink/35 to-transparent"></div>
+              <div class="absolute bottom-7 left-7 right-7 text-white">
+                <span class="inline-flex rounded-full bg-brand-gold px-3 py-1 text-[10px] font-black tracking-[0.22em]">01 MANAGEMENT</span>
+                <h3 class="mt-3 text-2xl font-black tracking-wide">建築施工管理事業</h3>
+              </div>
+            </div>
+            <div class="p-7 sm:p-9">
+              <p class="text-pretty text-base leading-8 text-slate-600">高度な技術と豊富な実績に基づき、現場での「安全・品質・工程・原価」の4大管理を徹底します。大規模改修から新築まで、円滑で安全なプロジェクト進行を支えます。</p>
+              <div class="mt-7 space-y-4">
+                <div class="flex gap-4">
+                  <span class="mt-1 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand-cream text-brand-gold"><i data-lucide="check" class="h-4 w-4"></i></span>
+                  <div><h4 class="font-black text-brand-navy">徹底的な安全・品質管理</h4><p class="mt-1 text-sm leading-7 text-slate-500">災害防止と施工精度検査を多角的に行い、法令と品質基準を確実に守ります。</p></div>
+                </div>
+                <div class="flex gap-4">
+                  <span class="mt-1 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand-cream text-brand-gold"><i data-lucide="check" class="h-4 w-4"></i></span>
+                  <div><h4 class="font-black text-brand-navy">緻密な工程コントロール</h4><p class="mt-1 text-sm leading-7 text-slate-500">関係各所・職人様との連携を図り、無駄を削ぎ落とした納期管理を行います。</p></div>
+                </div>
+                <div class="flex gap-4">
+                  <span class="mt-1 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand-cream text-brand-gold"><i data-lucide="check" class="h-4 w-4"></i></span>
+                  <div><h4 class="font-black text-brand-navy">適切なコストマネジメント</h4><p class="mt-1 text-sm leading-7 text-slate-500">図面審査から実行予算の算出、現場調達の適正化まで、原価低減に寄与します。</p></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="group overflow-hidden rounded-[2rem] bg-white shadow-soft transition duration-300 hover:-translate-y-1">
+            <div class="relative h-72 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1600&auto=format&fit=crop" alt="業務支援事業" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" onerror="this.src='https://placehold.co/1000x700/0F172A/FFFFFF?text=Business+Support'">
+              <div class="absolute inset-0 bg-gradient-to-t from-brand-ink/90 via-brand-ink/35 to-transparent"></div>
+              <div class="absolute bottom-7 left-7 right-7 text-white">
+                <span class="inline-flex rounded-full bg-brand-gold px-3 py-1 text-[10px] font-black tracking-[0.22em]">02 SUPPORT</span>
+                <h3 class="mt-3 text-2xl font-black tracking-wide">業務支援・DX促進事業</h3>
+              </div>
+            </div>
+            <div class="p-7 sm:p-9">
+              <p class="text-pretty text-base leading-8 text-slate-600">現場スタッフが本来の施工管理に専念できるよう、書類作成や写真管理、各種手続き業務をサポートします。DXを駆使し、スマートな現場運営体制を実現します。</p>
+              <div class="mt-7 space-y-4">
+                <div class="flex gap-4">
+                  <span class="mt-1 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand-cream text-brand-gold"><i data-lucide="check" class="h-4 w-4"></i></span>
+                  <div><h4 class="font-black text-brand-navy">現場事務・書類代行</h4><p class="mt-1 text-sm leading-7 text-slate-500">施工計画書、安全書類、報告書などのドキュメント作成を正確に支援します。</p></div>
+                </div>
+                <div class="flex gap-4">
+                  <span class="mt-1 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand-cream text-brand-gold"><i data-lucide="check" class="h-4 w-4"></i></span>
+                  <div><h4 class="font-black text-brand-navy">建設DX推進・IT導入支援</h4><p class="mt-1 text-sm leading-7 text-slate-500">施工管理アプリやBIMデータ、遠隔臨場対応など、デジタル化を後押しします。</p></div>
+                </div>
+                <div class="flex gap-4">
+                  <span class="mt-1 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand-cream text-brand-gold"><i data-lucide="check" class="h-4 w-4"></i></span>
+                  <div><h4 class="font-black text-brand-navy">業務プロセス最適化</h4><p class="mt-1 text-sm leading-7 text-slate-500">工程や報告ルートを可視化し、現場全体の生産性向上につなげます。</p></div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Strengths -->
+    <section id="strengths" class="reveal relative overflow-hidden bg-brand-ink py-24 text-white sm:py-28">
+      <div class="absolute left-[-10%] top-1/2 h-[34rem] w-[34rem] -translate-y-1/2 rounded-full bg-brand-gold/10 blur-[130px]"></div>
+      <div class="absolute inset-0 noise-layer opacity-30"></div>
+      <div class="relative mx-auto grid max-w-7xl grid-cols-1 gap-12 px-5 sm:px-6 lg:grid-cols-12 lg:px-8">
+        <div class="lg:col-span-5">
+          <p class="section-label text-xs font-black tracking-[0.24em] text-brand-amber">OUR STRENGTHS</p>
+          <h2 class="mt-5 text-balance text-3xl font-black leading-[1.35] tracking-[0.05em] sm:text-4xl">Trillionが選ばれる理由</h2>
+          <p class="mt-6 text-pretty text-sm leading-8 text-slate-400">私たちが提供する「施工管理」と「業務支援」は、表面的な調整役にとどまりません。現場の生の声を吸い上げ、確実な事業発展へ導きます。</p>
+        </div>
+
+        <div class="grid gap-5 md:grid-cols-3 lg:col-span-7">
+          <div class="rounded-[1.75rem] border border-white/10 bg-white/[0.06] p-7 backdrop-blur transition hover:-translate-y-1 hover:border-brand-amber/50">
+            <span class="grid h-13 w-13 place-items-center rounded-2xl bg-brand-amber/12 text-brand-amber"><i data-lucide="users" class="h-7 w-7"></i></span>
+            <h3 class="mt-6 text-xl font-black leading-8">現場に寄り添う深い知見</h3>
+            <p class="mt-4 text-sm leading-8 text-slate-400">現場独自のルールや多様な職種とのコミュニケーションを理解し、円滑な調整力で信頼関係を構築します。</p>
+          </div>
+          <div class="rounded-[1.75rem] border border-white/10 bg-white/[0.06] p-7 backdrop-blur transition hover:-translate-y-1 hover:border-brand-amber/50">
+            <span class="grid h-13 w-13 place-items-center rounded-2xl bg-brand-amber/12 text-brand-amber"><i data-lucide="cpu" class="h-7 w-7"></i></span>
+            <h3 class="mt-6 text-xl font-black leading-8">デジタル導入で効率最大化</h3>
+            <p class="mt-4 text-sm leading-8 text-slate-400">クラウドや施工支援ITツールを活用し、業務効率化とデータ管理の透明化に貢献します。</p>
+          </div>
+          <div class="rounded-[1.75rem] border border-white/10 bg-white/[0.06] p-7 backdrop-blur transition hover:-translate-y-1 hover:border-brand-amber/50">
+            <span class="grid h-13 w-13 place-items-center rounded-2xl bg-brand-amber/12 text-brand-amber"><i data-lucide="badge-check" class="h-7 w-7"></i></span>
+            <h3 class="mt-6 text-xl font-black leading-8">法令・ガバナンス遵守</h3>
+            <p class="mt-4 text-sm leading-8 text-slate-400">コンプライアンスと安全配慮義務を徹底し、お客様の企業信用を強固に守ります。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual Gallery -->
+    <section class="reveal bg-white py-24 sm:py-28">
+      <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-3xl text-center">
+          <p class="section-label text-xs font-black tracking-[0.24em] text-brand-gold">VISUAL GALLERY</p>
+          <h2 class="mt-5 text-balance text-3xl font-black tracking-[0.05em] text-brand-navy sm:text-4xl">未来を、カタチに。</h2>
+          <p class="mt-5 text-sm leading-7 text-slate-500">一兆の信頼を生み出す、現場の瞬間。</p>
+        </div>
+
+        <div class="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <figure class="group relative h-80 overflow-hidden rounded-[2rem] shadow-soft">
+            <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=1200&auto=format&fit=crop" alt="近代的な建築現場" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" onerror="this.src='https://placehold.co/800x700/0F172A/FFFFFF?text=Construction'">
+            <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-brand-ink/90 to-transparent p-7 text-white">
+              <p class="text-[11px] font-black tracking-[0.22em] text-brand-amber">CONSTRUCTION</p>
+              <h3 class="mt-2 text-lg font-black">安心を支える堅固な骨組み</h3>
+            </figcaption>
+          </figure>
+          <figure class="group relative h-80 overflow-hidden rounded-[2rem] shadow-soft">
+            <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=1200&auto=format&fit=crop" alt="施工管理と安全確認" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" onerror="this.src='https://placehold.co/800x700/0F172A/FFFFFF?text=Management'">
+            <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-brand-ink/90 to-transparent p-7 text-white">
+              <p class="text-[11px] font-black tracking-[0.22em] text-brand-amber">MANAGEMENT</p>
+              <h3 class="mt-2 text-lg font-black">細部に宿る安全管理と情熱</h3>
+            </figcaption>
+          </figure>
+          <figure class="group relative h-80 overflow-hidden rounded-[2rem] shadow-soft sm:col-span-2 lg:col-span-1">
+            <img src="geralt-business-4051773.jpg" alt="設計とデジタルワークフロー" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" onerror="this.src='https://placehold.co/800x700/0F172A/FFFFFF?text=Technology'">
+            <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-brand-ink/90 to-transparent p-7 text-white">
+              <p class="text-[11px] font-black tracking-[0.22em] text-brand-amber">TECHNOLOGY</p>
+              <h3 class="mt-2 text-lg font-black">次世代のワークフロー支援</h3>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Company -->
+    <section id="company" class="reveal relative overflow-hidden bg-slate-100 py-24 sm:py-28">
+      <div class="absolute right-0 top-0 h-80 w-80 rounded-full bg-brand-amber/10 blur-[110px]"></div>
+      <div class="relative mx-auto grid max-w-7xl grid-cols-1 gap-10 px-5 sm:px-6 lg:grid-cols-12 lg:px-8">
+        <div class="lg:col-span-4">
+          <p class="section-label text-xs font-black tracking-[0.24em] text-brand-gold">COMPANY PROFILE</p>
+          <h2 class="mt-5 text-3xl font-black tracking-[0.05em] text-brand-navy sm:text-4xl">会社概要</h2>
+          <p class="mt-5 text-pretty text-sm leading-8 text-slate-600">株式会社Trillionは、東京都を拠点に一都三県の主要現場へプロフェッショナルな管理・業務支援を提供しています。</p>
+        </div>
+
+        <div class="lg:col-span-8">
+          <div class="overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-soft">
+            <dl class="divide-y divide-slate-100">
+              <div class="grid gap-2 px-6 py-6 sm:grid-cols-3 sm:px-10">
+                <dt class="text-sm font-black tracking-[0.12em] text-brand-navy">会社名</dt>
+                <dd class="text-sm leading-7 text-slate-600 sm:col-span-2">株式会社Trillion</dd>
+              </div>
+              <div class="grid gap-2 px-6 py-6 sm:grid-cols-3 sm:px-10">
+                <dt class="text-sm font-black tracking-[0.12em] text-brand-navy">代表者</dt>
+                <dd class="text-sm leading-7 text-slate-600 sm:col-span-2">代表取締役　山岸 龍平</dd>
+              </div>
+              <div class="grid gap-2 px-6 py-6 sm:grid-cols-3 sm:px-10">
+                <dt class="text-sm font-black tracking-[0.12em] text-brand-navy">事業内容</dt>
+                <dd class="space-y-1 text-sm leading-7 text-slate-600 sm:col-span-2">
+                  <p>建築工事に関する施工管理事業</p>
+                  <p>建築業務支援および建設DXコンサルティング</p>
+                </dd>
+              </div>
+              <div class="grid gap-2 px-6 py-6 sm:grid-cols-3 sm:px-10">
+                <dt class="text-sm font-black tracking-[0.12em] text-brand-navy">本社所在地</dt>
+                <dd class="text-sm leading-7 text-slate-600 sm:col-span-2">〒125-0041 東京都葛飾区東金町3-17-10 KBS-A-5</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 bg-brand-ink py-12 text-slate-400">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-5 sm:px-6 md:flex-row lg:px-8">
+      <a href="#top" class="flex items-center gap-3" aria-label="株式会社Trillion トップへ戻る">
+        <span class="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-brand-amber to-brand-gold text-white">
+          <span class="text-base font-black tracking-wider">T</span>
+        </span>
+        <span>
+          <span class="block text-sm font-black tracking-[0.22em] text-white">Trillion</span>
+          <span class="block text-[9px] font-semibold tracking-[0.28em] text-slate-500">CO., LTD.</span>
+        </span>
+      </a>
+      <p class="text-center text-xs text-slate-500 md:text-right">&copy; 2026 株式会社Trillion. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+
+      const header = document.getElementById('site-header');
+      const mobileButton = document.getElementById('mobile-menu-button');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const mobileLinks = document.querySelectorAll('.mobile-link');
+
+      const updateHeader = () => {
+        if (window.scrollY > 30) {
+          header.classList.add('shadow-lg');
+          header.classList.remove('bg-brand-ink/82');
+          header.classList.add('bg-brand-ink/95');
+        } else {
+          header.classList.remove('shadow-lg', 'bg-brand-ink/95');
+          header.classList.add('bg-brand-ink/82');
+        }
+      };
+
+      window.addEventListener('scroll', updateHeader, { passive: true });
+      updateHeader();
+
+      mobileButton.addEventListener('click', () => {
+        const isOpen = !mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden');
+        mobileButton.setAttribute('aria-expanded', String(!isOpen));
+      });
+
+      mobileLinks.forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          mobileButton.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      const revealTargets = document.querySelectorAll('.reveal');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      revealTargets.forEach((target) => observer.observe(target));
+    });
+  </script>
+</body>
+</html>
